@@ -58,7 +58,7 @@ Up in the corner is the footprint for the Waveshare RP2040-Zero. I printed the p
 
 ## Getting it made
 
-Send the zip to whichever fab you like, the defaults are fine, two layers and 1.6 mm as above. When the boards land, solder the diodes first while the board is still flat and easy to work on, watching that K mark, then the switches, then the controller and the OLED header. After that you are ready to flash the firmware and drop it into the case.
+Send the zip to whichever fab you like, the defaults are fine, two layers and 1.6 mm as above. When the boards land, solder the diodes first while the board is still flat and easy to work on, watching that K mark, then the switches, then the controller and the OLED header. After that you are ready to flash the PCB firmware, `MonkiiPad20_PCB.ino`, and drop it into the case.
 
 ![The board catching the light at an angle with the MonkiiBoard logo printed on the silkscreen](../../Medias/MonkiiPad20/MonkiiPad20_PCB/MonkiiPad20_PCB_4.jpg)
 

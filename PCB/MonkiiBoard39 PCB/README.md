@@ -80,4 +80,4 @@ If you want to design or tune your own version of this board, the raw KiCad proj
 
 ## Getting it made
 
-Send the gerbers and the drill file to whichever fab you like, two layers and 1.6 mm as above. When the boards land there are no diodes to worry about, so it is just the switches and the Pro Micro, then you are ready to flash the firmware and drop it into the case.
+Send the gerbers and the drill file to whichever fab you like, two layers and 1.6 mm as above. When the boards land there are no diodes to worry about, so it is just the switches and the Pro Micro, then you are ready to flash the PCB firmware, `MonkiiBoard39_PCB.ino`, and drop it into the case.

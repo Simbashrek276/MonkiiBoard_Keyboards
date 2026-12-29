@@ -41,11 +41,10 @@ const uint8_t keymap[2][3][10] = {
   },
 };
 
-// the bottom row is the same on both layers. the spacebar is one switch, but the
-// PCB puts it on the 5th column and my hand wired one uses the 6th or 7th, so all
-// three send space and the same sketch works on either build
+// hand wired build. the bottom row is the same on both layers. the spacebar is on the
+// 6th or 7th column here, so both send space. the PCB differs, thats the other sketch
 const uint8_t bottomRow[10] = {
-  K_CTRL, K_SHIFT, K_ALT, K_GUI, ' ', ' ', ' ', KEY_ESC, KEY_TAB, K_LAYER
+  K_CTRL, K_SHIFT, K_ALT, K_GUI, K_NONE, ' ', ' ', KEY_ESC, KEY_TAB, K_LAYER
 };
 
 // the layer key is sticky too. one tap is good for one key, a double tap locks
