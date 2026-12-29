@@ -10,7 +10,13 @@ Adafruit_SSD1306 display(128, 64, &Wire1, -1);
 const int ROW_NUM = 4;
 const int COL_NUM = 6;
 const int rowPins[ROW_NUM] = {0, 1, 2, 3};
-const int colPins[COL_NUM] = {4, 10, 6, 7, 8, 9};
+const int colPins[COL_NUM] = {4, 5, 6, 7, 8, 9};
+
+// column 2 is the one spot where the two builds differ. the PCB runs it to pin 5,
+// my hand wired pad runs it to pin 10. whichever one isnt used just floats high on
+// its pullup, so i read both and the same sketch works on either build
+const int COL2_INDEX    = 1;
+const int COL2_HANDWIRE = 10;
 
 // made up codes for the keys that arent normal ascii
 #define K_EMPTY  0x00
@@ -230,6 +236,12 @@ void onKeyRelease(int r, int c) {
   Keyboard.release((char)key);
 }
 
+// a pressed key pulls its column low
+bool colIsLow(int c) {
+  if (digitalRead(colPins[c]) == LOW) return true;
+  return c == COL2_INDEX && digitalRead(COL2_HANDWIRE) == LOW;
+}
+
 void setup() {
   for (int r = 0; r < ROW_NUM; r++) {
     pinMode(rowPins[r], OUTPUT);
@@ -238,6 +250,7 @@ void setup() {
   for (int c = 0; c < COL_NUM; c++) {
     pinMode(colPins[c], INPUT_PULLUP);
   }
+  pinMode(COL2_HANDWIRE, INPUT_PULLUP);
 
   memset(keyState,       false, sizeof(keyState));
   memset(lastRaw,        false, sizeof(lastRaw));
@@ -265,7 +278,7 @@ void loop() {
     delayMicroseconds(10);          // give the line a sec to settle
 
     for (int c = 0; c < COL_NUM; c++) {
-      bool raw = (digitalRead(colPins[c]) == LOW);
+      bool raw = colIsLow(c);
 
       // reset the timer every time it wobbles, only act once its held steady
       if (raw != lastRaw[r][c]) {

@@ -24,7 +24,19 @@ The full story of how that board came together, along with the files to get one 
 
 The three upper rows carry a familiar qwerty arrangement. The top row runs q across to p, the home row runs a across to l and finishes with backspace, and the lower letter row runs z through the comma and the period and finishes with enter.
 
-The bottom row is where the fun is, and the firmware handles it by hand instead of pulling from the keymap table.
+The bottom row is where the fun is. From left to right it runs control, shift, alt, Windows, the spacebar, a second space, escape, tab and the layer key.
+
+## Numbers and symbols
+
+The last key on the bottom row is the layer key, and it is sticky just like the modifiers. Tap it once and the next key you press comes from the number and symbol layer, then you are back on letters. Double tap it to lock the layer on for longer runs of numbers, and tap it once more to unlock it. If you tapped it by accident, wait a moment and tap it again to cancel.
+
+| Row | Keys on the layer |
+| --- | --- |
+| Top | `1` `2` `3` `4` `5` `6` `7` `8` `9` `0` |
+| Home | `-` `=` `[` `]` `;` `'` `/` `\` `` ` `` Backspace |
+| Lower | `_` `+` `{` `}` `:` `"` `?` `\|` `~` Enter |
+
+The lower row is the shifted version of the row above it. For `!` through `)`, tap shift, then the layer key, then the number. These all assume your computer is set to a US keyboard layout.
 
 ## Sticky modifiers
 
@@ -36,7 +48,7 @@ The fourth key on the bottom row is the Windows key, and it carries a little ext
 
 ## The spacebar
 
-The space stretches across the middle of the bottom row as a wide 2u key. It is wired to two columns, five and six, so it registers a space no matter which side of the bar you happen to press.
+The space stretches across the middle of the bottom row as a wide 2u key. On the PCB its switch sits on column 5, while the hand wired build uses column 6 or 7. The firmware sends a space for all three, so the same sketch works on both builds. On the PCB that also makes the key just right of the spacebar a second space.
 
 ## The case
 
