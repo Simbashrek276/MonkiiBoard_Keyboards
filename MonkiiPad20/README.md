@@ -8,13 +8,20 @@ Hi ! This is a twenty key macropad with a bit of personality. It has an OLED scr
 
 This pad runs on a Waveshare RP2040-Zero. The reason for that choice is the screen, since the code drives the OLED over the second I2C bus and that dual bus setup is an RP2040 feature. The board is small enough to tuck away neatly, which helps in a build this size.
 
-The switches form a matrix of four rows and six columns, with the rows on pins 0, 1, 2 and 3 and the columns on pins 4, 10, 6, 7, 8 and 9. Twenty of those matrix spots carry keys and the leftover spots stay empty. Every switch has its own diode, so the board reads presses cleanly and handles proper rollover when several keys go down together. Each key is debounced over twenty milliseconds so presses stay crisp.
+The switches form a matrix of four rows and six columns, with the rows on pins 0, 1, 2 and 3 and the columns on pins 4, 5, 6, 7, 8 and 9 on the PCB. The hand wired build is the same except for column 2, which goes to pin 10 instead of pin 5. Twenty of those matrix spots carry keys and the leftover spots stay empty. Every switch has its own diode, so the board reads presses cleanly and handles proper rollover when several keys go down together. Each key is debounced over twenty milliseconds so presses stay crisp.
 
 The display is a 128 by 64 SSD1306 wired to the second I2C bus, with data on pin 14 and clock on pin 15.
 
 ## Two ways to build it
 
-There are two roads to a finished MonkiiPad20, and neither one is more correct than the other. You can hand wire the whole thing, or you can order the PCB I designed and solder onto that. Same firmware, same layout, same result. Pick whichever suits your patience and your parts drawer.
+There are two roads to a finished MonkiiPad20, and neither one is more correct than the other. You can hand wire the whole thing, or you can order the PCB I designed and solder onto that. Same layout, same result. Pick whichever suits your patience and your parts drawer.
+
+Each build has its own sketch because column 2 sits on a different pin. Flash the wrong one and the 2, W, S and X keys will do nothing.
+
+| Your build | Sketch to flash |
+| --- | --- |
+| PCB | [`MonkiiPad20_PCB.ino`](firmware/PCB/MonkiiPad20_PCB/MonkiiPad20_PCB.ino) |
+| Hand wired | [`MonkiiPad20_Handwired.ino`](firmware/Handwired/MonkiiPad20_Handwired/MonkiiPad20_Handwired.ino) |
 
 ### Hand wiring
 
@@ -62,7 +69,7 @@ A handful of keys do more than send a letter. The DEL key sends a backspace, the
 
 ## What you need to build it
 
-The firmware leans on a few libraries beyond the standard Keyboard one. You will want the Adafruit GFX library and the Adafruit SSD1306 library for the display, plus the Wire library for I2C, and all three install straight from the Arduino library manager. If your editor flags those includes as missing before you install them, that is just the editor and not the code. Flash the sketch with an RP2040 board core selected and you are away.
+The firmware leans on a few libraries beyond the standard Keyboard one. You will want the Adafruit GFX library and the Adafruit SSD1306 library for the display, plus the Wire library for I2C, and all three install straight from the Arduino library manager. If your editor flags those includes as missing before you install them, that is just the editor and not the code. Flash the sketch for your build with an RP2040 board core selected and you are away.
 
 ## The case
 

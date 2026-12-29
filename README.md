@@ -59,11 +59,11 @@ MonkiiPad16 is our upgraded macropad, with a knob! This macropad has 16 keys and
 
 ## What is in each folder
 
-Every folder is laid out the same way. There is a firmware folder with the Arduino sketch you flash onto the board, a case folder with the print ready STL plates you can drop straight into a slicer, and a readme that covers the wiring, the layout and whatever that particular board likes to do. MonkiiBoard58 is the exception for now, since it has not been built yet its folder only holds the PCB.
+Every folder is laid out the same way. There is a firmware folder with the Arduino sketch you flash onto the board (MonkiiPad20 and MonkiiBoard39 have one for the PCB and one for hand wiring, so grab the one that matches your build), a case folder with the print ready STL plates you can drop straight into a slicer, and a readme that covers the wiring, the layout and whatever that particular board likes to do. MonkiiBoard58 is the exception for now, since it has not been built yet its folder only holds the PCB.
 
 ## Hand wired or PCB
 
-We designed every board here except MonkiiPad16 and MonkiiBoard58 to be built either hand wired or on its PCB, same firmware and the same layout either way. Hand wiring asks a bit more of you on the materials side, thin gauge wire to run the rows and columns, insulating tape to keep the joints from touching each other, and a steadier hand while you solder everything point to point. The PCB skips all of that since the rows and columns are already routed for you, so it comes down to seating the parts and soldering them to the footprint.
+We designed every board here except MonkiiPad16 and MonkiiBoard58 to be built either hand wired or on its PCB, with the same layout either way. Hand wiring asks a bit more of you on the materials side, thin gauge wire to run the rows and columns, insulating tape to keep the joints from touching each other, and a steadier hand while you solder everything point to point. The PCB skips all of that since the rows and columns are already routed for you, so it comes down to seating the parts and soldering them to the footprint.
 
 | Needed for | Hand wired | PCB |
 | --- | --- | --- |

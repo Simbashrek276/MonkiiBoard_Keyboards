@@ -12,7 +12,14 @@ This board runs without diodes. That keeps the build cheap and simple, and it is
 
 ## Two ways to build it
 
-You can hand wire the whole thing to the pins listed above, same as I did with the very first one, or you can order the PCB I designed for it and solder onto that instead. Both run the same firmware and land on the exact same pins, no diodes either way.
+You can hand wire the whole thing to the pins listed above, same as I did with the very first one, or you can order the PCB I designed for it and solder onto that instead. Both land on the exact same pins, no diodes either way.
+
+Each build has its own sketch because the spacebar sits on a different column. Flash the wrong one and the spacebar will not type a space.
+
+| Your build | Sketch to flash |
+| --- | --- |
+| PCB | [`MonkiiBoard39_PCB.ino`](firmware/PCB/MonkiiBoard39_PCB/MonkiiBoard39_PCB.ino) |
+| Hand wired | [`MonkiiBoard39_Handwired.ino`](firmware/Handwired/MonkiiBoard39_Handwired/MonkiiBoard39_Handwired.ino) |
 
 ![The schematic for the MonkiiBoard39, thirty nine switches wired into a four by ten matrix with no diodes, plus the Arduino Pro Micro pinout](../Medias/MonkiiBoard39/MonkiiBoard39_PCB/MonkiiBoard39_schematics.png)
 
@@ -24,7 +31,19 @@ The full story of how that board came together, along with the files to get one 
 
 The three upper rows carry a familiar qwerty arrangement. The top row runs q across to p, the home row runs a across to l and finishes with backspace, and the lower letter row runs z through the comma and the period and finishes with enter.
 
-The bottom row is where the fun is, and the firmware handles it by hand instead of pulling from the keymap table.
+The bottom row is where the fun is. From left to right it runs control, shift, alt, Windows, the spacebar, delete, escape, tab and the layer key. Delete is only on the PCB sketch, on the hand wired one that key sends a space.
+
+## Numbers and symbols
+
+The last key on the bottom row is the layer key, and it is sticky just like the modifiers. Tap it once and the next key you press comes from the number and symbol layer, then you are back on letters. Double tap it to lock the layer on for longer runs of numbers, and tap it once more to unlock it. If you tapped it by accident, wait a moment and tap it again to cancel.
+
+| Row | Keys on the layer |
+| --- | --- |
+| Top | `1` `2` `3` `4` `5` `6` `7` `8` `9` `0` |
+| Home | `-` `=` `[` `]` `;` `'` `/` `\` `` ` `` Backspace |
+| Lower | `_` `+` `{` `}` `:` `"` `?` `\|` `~` Enter |
+
+The lower row is the shifted version of the row above it. For `!` through `)`, tap shift, then the layer key, then the number. These all assume your computer is set to a US keyboard layout.
 
 ## Sticky modifiers
 
@@ -36,7 +55,7 @@ The fourth key on the bottom row is the Windows key, and it carries a little ext
 
 ## The spacebar
 
-The space stretches across the middle of the bottom row as a wide 2u key. It is wired to two columns, five and six, so it registers a space no matter which side of the bar you happen to press.
+The space stretches across the middle of the bottom row as a wide 2u key. On the PCB its switch sits on column 5, while the hand wired build uses column 6 or 7. The hand wired sketch sends a space for both of those columns.
 
 ## The case
 
@@ -46,4 +65,4 @@ The case folder holds the print ready plates for this board, a top plate that th
 
 ## Flashing it
 
-Open the sketch in the Arduino IDE, pick the Arduino Leonardo or SparkFun Pro Micro board and hit upload. It only needs the Keyboard library that already ships with the IDE, so there is nothing extra to install.
+Open the sketch for your build in the Arduino IDE, pick the Arduino Leonardo or SparkFun Pro Micro board and hit upload. It only needs the Keyboard library that already ships with the IDE, so there is nothing extra to install.

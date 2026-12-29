@@ -6,6 +6,7 @@
 // 128x64 oled, I put it on Wire1 and never wired the reset pin
 Adafruit_SSD1306 display(128, 64, &Wire1, -1);
 
+// hand wired build, column 2 is on pin 10 here. the PCB uses pin 5, thats the other sketch
 // my matrix pins, rows drive and cols read
 const int ROW_NUM = 4;
 const int COL_NUM = 6;
